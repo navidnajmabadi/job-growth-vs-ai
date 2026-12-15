@@ -590,7 +590,7 @@ document.querySelectorAll('#oblang button').forEach(b=>b.onclick=()=>setLang(b.d
 $('lng').onclick=()=>setLang(L==='fa'?'en':'fa','header');
 
 /* ---------- anonymous stats → Google Sheet (country only, no IP kept) ---------- */
-const STATS='';
+const STATS='https://script.google.com/a/macros/vivision.ca/s/AKfycbwpFHppsfmryCTIw6rx4Z4hrE6SHZdMo8RzDUNqIVE9xP1BAR1AD6lHnTOsBvUinkFk/exec';
 const track=(()=>{
  let off=!/^https:/.test(location.protocol)||/[?&#]nostats/.test(location.href);
  try{if(/#me$/.test(location.href))localStorage.setItem('nostats','1');if(localStorage.getItem('nostats'))off=true}catch(e){}

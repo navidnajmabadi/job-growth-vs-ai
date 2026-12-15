@@ -23,11 +23,13 @@ function doPost(e) {
 }
 function doGet() { return out('Stats endpoint is running.'); }
 function out(t) { return ContentService.createTextOutput(t).setMimeType(ContentService.MimeType.TEXT); }
-function sheet(n) { const ss = SpreadsheetApp.getActive(); return ss.getSheetByName(n) || ss.insertSheet(n); }
+const SHEET_ID = '1k8FCcKT_rXjxOp9sf1STYBL24oRn_QXpcarnUF5WnN0';
+function book() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(SHEET_ID); }
+function sheet(n) { const ss = book(); return ss.getSheetByName(n) || ss.insertSheet(n); }
 
 /** Run once: builds the Events log and the Dashboard tab. Safe to run again. */
 function setup() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = book();
   const ev = sheet('Events');
   ev.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold');
   ev.setFrozenRows(1);
