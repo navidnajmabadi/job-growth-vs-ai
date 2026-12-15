@@ -136,7 +136,7 @@ svg .h{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin
 .pick h3{font-size:18px;font-weight:600;line-height:1.25}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--raised);color:var(--mut);margin-top:6px}
 .chip i{width:8px;height:8px;border-radius:2px;display:block}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stats .stat{padding:8px}.stats .num{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stats .stat{padding:8px}.stats .num{font-size:15px}
 .stat.on{box-shadow:inset 0 -2px 0 var(--hl)}
 .stat{background:var(--raised);border-radius:var(--r);padding:8px 10px}
 .stat small{display:block;color:var(--mut);font-size:12px}
@@ -205,7 +205,7 @@ td.n,th.n{text-align:end;font-family:var(--mono)}
  html.pk,html.pk body{height:auto;overflow:auto}html.pk body{min-height:100dvh}
  html.pk main{grid-template-rows:auto minmax(300px,52dvh) auto auto}html.pk .detail{overflow:visible}
  html.pk .why,html.pk .occ{display:block}html.pk .meter{display:block}
- html.pk .stats{grid-template-columns:repeat(4,minmax(0,1fr))}html.pk .stats .stat.ai:not(.on){display:block}
+ html.pk .stats{grid-template-columns:repeat(3,minmax(0,1fr))}html.pk .stats .stat.ai:not(.on){display:block}
  html.pk .stat{padding:6px 7px}html.pk .stat small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 }
 /* ---------- onboarding ---------- */
@@ -260,7 +260,7 @@ td.n,th.n{text-align:end;font-family:var(--mono)}
 <main>
  <section class="card chart" aria-label="Chart">
   <div class="chead">
-   <div class="seg ysel" role="group" aria-label="Horizontal axis measure"><button data-y="hm" aria-pressed="true" title="How much the job works with people versus with computers and machines (O*NET)">Human ↔ Machine</button><button data-y="use" aria-pressed="false" title="How much people in each job actually use AI (Microsoft, 2025)">AI usage</button><button data-y="exp" aria-pressed="false" title="How many of each job’s tasks AI could speed up (OpenAI, 2023)">AI exposure</button></div>
+   <div class="seg ysel" role="group" aria-label="Horizontal axis measure"><button data-y="hm" aria-pressed="true" title="How much the job works with people versus with computers and machines (O*NET)">Human ↔ Machine</button><button data-y="exp" aria-pressed="false" title="How many of each job’s tasks AI could speed up (OpenAI, 2023)">AI exposure</button></div>
    <div class="legend"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="var(--up)"/></svg>Growing</span><span><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" fill="var(--dn)" transform="rotate(45 6 6)"/></svg>Shrinking</span><span id="lgsel" hidden><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--hl)" stroke-width="2.5"/></svg>Selected</span></div>
    <button class="link" id="about" type="button"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sources &amp; all 158 jobs</span></button>
   </div>
@@ -287,10 +287,9 @@ td.n,th.n{text-align:end;font-family:var(--mono)}
  <div class="body">
   <p>Growth: World Economic Forum, Future of Jobs Report 2027, Figure 2.2. None of the other scores is a WEF figure. All are matched to WEF job titles by hand through US occupations.</p>
   <p><b>Human ↔ Machine (default view).</b> From O*NET 29.1 Work Activities (US Department of Labor, CC BY 4.0), which rate how important each activity is to every US occupation. Machine side: the higher of “Working with Computers” and “Controlling Machines and Processes”. Human side: the average of “Assisting and Caring for Others”, “Establishing and Maintaining Interpersonal Relationships” and “Performing for or Working Directly with the Public”. The score is machine minus human, scaled 0–100 across all US occupations, so 0 = most human and 100 = most machine; the line at 50 marks balanced work. A few occupations have no ratings in this release and use the closest rated one (for example, software developers use QA testers and web developers).</p>
-  <p><b>AI usage.</b> From Microsoft Research, “Working with AI: Measuring the Applicability of Generative AI to Occupations” (Tomlinson et al., 2025), based on about 200,000 anonymized Bing Copilot conversations. Their AI applicability score says how often and how successfully people use AI for each occupation’s work activities. Each job here takes the average score of the US occupations it is matched to, scaled so 100 = the highest of 785 occupations (interpreters and translators). The middle line is the typical (median) US occupation, at 29. Data: <a href="https://github.com/microsoft/working-with-ai" target="_blank" rel="noopener">github.com/microsoft/working-with-ai</a>, CC BY 4.0. It counts chatbot-style AI only, not AI built into machines or security tools.</p>
   <p><b>AI exposure (second view).</b> The score estimates how much of a job’s task list a language model, or software built on one, could speed up substantially. It measures exposure, not actual use, and leaves out robotics and other AI that isn’t language-based. The quadrants split at 0% growth and a score of 50.</p>
   <p><b>Why some tech jobs score low.</b> A high score means a chatbot could do much of the work, not that the job builds AI. Process automation specialists, for example, are matched to mechatronics technicians and industrial engineers, whose tasks are mostly installing, testing and fixing equipment, so they score 43. The data is from 2023, before AI agents became common, so the scores may understate exposure today.</p>
-  <table><thead><tr><th>Job</th><th class="n">Net growth</th><th class="n">Machine</th><th class="n">AI usage</th><th class="n">AI exposure</th></tr></thead><tbody id="tb"></tbody></table>
+  <table><thead><tr><th>Job</th><th class="n">Net growth</th><th class="n">Machine</th><th class="n">AI exposure</th></tr></thead><tbody id="tb"></tbody></table>
  </div>
 </div></dialog>
 <script>
@@ -303,7 +302,6 @@ const MED=29;
 const items=D.map((d,i)=>({i,name:d[0],g:d[1],ai:d[2],occ:d[3],u:d[4],hm:d[5],lc:d[0].toLowerCase()}));
 let ym='hm';
 const M={hm:{k:'hm',name:'Human ↔ Machine',short:'Machine',split:50,lo:'human work',hi:'machine work',slo:'human',shi:'machine',axis:'← Human work · Machine work →',mid:'balanced (50)'},
- use:{k:'u',name:'AI usage',short:'AI use',split:MED,lo:'low AI use',hi:'high AI use',slo:'low AI',shi:'high AI',axis:'AI usage at work →',mid:'typical US job ('+MED+')'},
  exp:{k:'ai',name:'AI exposure',short:'Exposure',split:50,lo:'low AI exposure',hi:'high AI exposure',slo:'low exp.',shi:'high exp.',axis:'AI exposure score →',mid:'score 50'}};
 const yv=d=>d[M[ym].k],SPLIT=()=>M[ym].split;
 const byG=[...items].sort((a,b)=>b.g-a.g);byG.forEach((it,r)=>it.rank=r+1);
@@ -313,11 +311,11 @@ const pc=u=>Math.round(100*cnt(u,true)/(cnt(u,true)+cnt(u,false)));
 const avg=items.reduce((s,d)=>s+d.g,0)/N;
 const quad=d=>(d.g>=0?'Growing':'Shrinking')+', '+(yv(d)>=SPLIT()?M[ym].hi:M[ym].lo);
 const icon=p=>`<svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px">${p}</svg>`;
-const subline=()=>{$('sub').innerHTML=ym==='hm'?`<b>${pc(true)}%</b> of growing jobs are mostly machine work, and so are <b>${pc(false)}%</b> of shrinking ones.`:ym==='use'?`<b>${pc(false)}%</b> of shrinking jobs use AI more than the typical US job, against <b>${pc(true)}%</b> of growing ones.`:`<b>${pc(false)}%</b> of shrinking jobs score high on AI exposure, against <b>${pc(true)}%</b> of growing ones.`};subline();
+const subline=()=>{$('sub').innerHTML=ym==='hm'?`<b>${pc(true)}%</b> of growing jobs are mostly machine work, and so are <b>${pc(false)}%</b> of shrinking ones.`:`<b>${pc(false)}%</b> of shrinking jobs score high on AI exposure, against <b>${pc(true)}%</b> of growing ones.`};subline();
 $('kpis').innerHTML=[
  ['Jobs tracked',N,'2027–32'],['Growing',nGr,'of '+N],['Shrinking',nSh,'of '+N],['Average growth',fmt(avg),'net']
 ].map(([k,v,e])=>`<div class="card kpi"><small>${k}</small><div class="v">${v}<em>${e}</em></div></div>`).join('');
-$('tb').innerHTML=byG.map(d=>`<tr><td>${esc(d.name)}</td><td class="n ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</td><td class="n">${d.hm}</td><td class="n">${d.u}</td><td class="n">${d.ai}</td></tr>`).join('');
+$('tb').innerHTML=byG.map(d=>`<tr><td>${esc(d.name)}</td><td class="n ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</td><td class="n">${d.hm}</td><td class="n">${d.ai}</td></tr>`).join('');
 
 /* ---------- theme ---------- */
 const mbtn=[...document.querySelectorAll('.seg button[data-m]')];
@@ -395,8 +393,8 @@ function paint(){
 function renderDetail(){
  if(sel>=0){const d=items[sel],pos=(d.g-GMIN)/(GMAX-GMIN)*100,col=d.g>=0?'var(--up)':'var(--dn)';
   det.innerHTML=`<div class="pick${det.dataset.j==sel?' still':''}"><div class="top"><div><h3>${esc(d.name)}</h3><span class="chip"><i style="background:${col}"></i>${quad(d)} · rank #${d.rank}</span></div><button type="button" class="reset" id="rst">${icon('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>')}Enable all</button></div>
-  <div class="stats"><div class="stat"><small>Net growth</small><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span></div>${['hm','use','exp'].map(m=>`<div class="stat ai${ym===m?' on':''}"><small>${M[m].short}</small><span class="num">${d[M[m].k]}<span style="color:var(--mut);font-size:12px">/100</span></span></div>`).join('')}</div>
-  <p class="why">${{hm:'Human ↔ Machine = how much this job works with computers and machines versus caring for and dealing with people (O*NET, US Dept of Labor). 0 = pure human work, 100 = pure machine work.',use:'AI usage = how much people in this job actually use AI at work, from Microsoft Copilot data (2025). 100 = the most AI-using US job.',exp:'AI exposure = share of this job’s tasks a language model could speed up (OpenAI, 2023). Hands-on tasks score low.'}[ym]}</p><div class="meter"><small><span>−30%</span><span>0%</span><span>+45%</span></small><div class="track"><i style="left:${pos}%"></i></div></div>
+  <div class="stats"><div class="stat"><small>Net growth</small><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span></div>${['hm','exp'].map(m=>`<div class="stat ai${ym===m?' on':''}"><small>${M[m].short}</small><span class="num">${d[M[m].k]}<span style="color:var(--mut);font-size:12px">/100</span></span></div>`).join('')}</div>
+  <p class="why">${{hm:'Human ↔ Machine = how much this job works with computers and machines versus caring for and dealing with people (O*NET, US Dept of Labor). 0 = pure human work, 100 = pure machine work.',exp:'AI exposure = share of this job’s tasks a language model could speed up (OpenAI, 2023). Hands-on tasks score low.'}[ym]}</p><div class="meter"><small><span>−30%</span><span>0%</span><span>+45%</span></small><div class="track"><i style="left:${pos}%"></i></div></div>
   <p class="occ">Matched to: <b>${esc(d.occ.join(', '))}</b></p></div>`;det.dataset.j=sel;$('rst').onclick=reset;return}
  const row=d=>`<li><button type="button" data-i="${d.i}"><span class="nm">${esc(d.name)}</span><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span></button></li>`;
  det.dataset.j=-1;det.innerHTML=`<h2>Biggest movers</h2><div class="movers-wrap"><div class="grp"><h3 class="pos">${icon('<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>')}Fastest growing</h3><ul class="movers">${byG.slice(0,3).map(row).join('')}</ul></div>
@@ -408,7 +406,7 @@ function renderDetail(){
 function near(e){const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,lim=e.pointerType==='touch'?22:14;let b=-1,bd=lim*lim;
  P.forEach((p,i)=>{if(sel>=0&&i!==sel)return;const d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;b=i}});return b}
 function tipAt(i){if(i<0){tip.hidden=true;return}const d=items[i],p=P[i];tip.hidden=false;
- tip.innerHTML=`<b>${esc(d.name)}</b><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span> <span>net growth</span><br><span>Machine </span><span class="num" style="color:var(--ink)">${d.hm}</span><span> · AI use </span><span class="num" style="color:var(--ink)">${d.u}</span><span> · Exposure </span><span class="num" style="color:var(--ink)">${d.ai}</span>`;
+ tip.innerHTML=`<b>${esc(d.name)}</b><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span> <span>net growth</span><br><span>Machine </span><span class="num" style="color:var(--ink)">${d.hm}</span><span> · Exposure </span><span class="num" style="color:var(--ink)">${d.ai}</span>`;
  const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(0,Math.min(W-w,p.x-w/2))+'px';tip.style.top=(p.y-h-14<0?p.y+14:p.y-h-14)+'px'}
 function pick(i){sel=i;inp.value=items[i].name;closeList();tipAt(-1);hov=-1;paint()}
 function reset(){sel=-1;act=-1;inp.value='';res=[];hov=-1;$('mode').className='mode';closeList();tipAt(-1);paint()}
@@ -452,9 +450,8 @@ const ys=()=>{const a=ex('Security management specialists'),b=ex('Postal workers
  <rect x="35" y="99" width="10" height="10" fill="var(--dn)" transform="rotate(45 40 104)"/><text x="56" y="108"><tspan class="e">Postal workers</tspan> <tspan class="v">${fmt(b.g)}</tspan></text></svg>`};
 const sic='<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 const SL=[
- {m:'hm',step:'X axis · view 1 of 3',t:'Human ↔ Machine',p:'How much a job works <b>with people</b> (caring, teaching, serving) versus <b>with computers and machines</b> (code, data, equipment). 0 = pure human work, 100 = pure machine work. Source: O*NET, US Department of Labor.',v:()=>scale('hm',['Nurses','Process automation specialists','Software and applications developers'],'Human work','Machine work')},
- {m:'use',step:'X axis · view 2 of 3',t:'AI usage',p:'How much people in the job <b>actually use AI at work today</b>, from Microsoft’s study of real Copilot conversations (2025). 100 = the most AI-using US job.',v:()=>scale('use',['Nurses','Full stack engineers','Writers and authors'],'Little AI use','Heavy AI use')},
- {m:'exp',step:'X axis · view 3 of 3',t:'AI exposure',p:'How many of the job’s tasks <b>a language model could speed up</b>, from OpenAI’s 2023 study. It shows what AI <b>could</b> do, not what people do today.',v:()=>scale('exp',['Chefs and cooks','Process automation specialists','Writers and authors'],'Low exposure','High exposure')},
+ {m:'hm',step:'X axis · view 1 of 2',t:'Human ↔ Machine',p:'How much a job works <b>with people</b> (caring, teaching, serving) versus <b>with computers and machines</b> (code, data, equipment). 0 = pure human work, 100 = pure machine work. Source: O*NET, US Department of Labor.',v:()=>scale('hm',['Nurses','Process automation specialists','Software and applications developers'],'Human work','Machine work')},
+ {m:'exp',step:'X axis · view 2 of 2',t:'AI exposure',p:'How many of the job’s tasks <b>a language model could speed up</b>, from OpenAI’s 2023 study. It shows what AI <b>could</b> do, not what people do today.',v:()=>scale('exp',['Chefs and cooks','Process automation specialists','Writers and authors'],'Low exposure','High exposure')},
  {m:'hm',step:'Y axis',t:'Up = growing, down = shrinking',p:'The vertical axis is <b>projected net job growth, 2027–2032</b>, from the World Economic Forum. Blue dots are growing jobs, orange diamonds are shrinking ones.',v:ys},
  {m:'hm',step:'Search',t:'Find any job',p:'Type a job name. <b>Typos are fine</b> and so is <b>regex</b>. Tap a result or a dot to focus it: every other job is disabled until you press <b>Enable all</b>.',v:()=>`<div class="mock"><div class="in">${sic}<span>sofware devloper</span></div><div class="row"><b>Software and applications developers</b><span>84% match</span></div><div class="in">${sic}<span>^data|engineer$</span><span class="rx">regex</span></div><div class="row"><b>7 jobs highlighted</b><span>others fade out</span></div></div>`},
  {m:'hm',step:'All set',t:'You’re ready',p:'Switch the X axis anytime with the buttons above the chart. Open this guide again with <b>Guide</b>.',v:()=>`<div class="fin"><img src="avatar.jpg" alt="" width="52" height="52"><div><b>Made by @navidn94</b><a href="https://x.com/navidn94" target="_blank" rel="noopener">Follow on X for more charts</a></div></div>`},
