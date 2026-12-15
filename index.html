@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Job growth: human vs. machine work: 158 jobs, 2027–2032</title>
+<meta name="description" content="Which of 158 jobs will grow or shrink by 2032, and whether each one works mainly with people or with machines. Search any job and see where it lands.">
+<link rel="canonical" href="https://navidnajmabadi.github.io/job-growth-vs-ai/">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Job growth: human vs. machine work">
+<meta property="og:title" content="Job growth: human vs. machine work">
+<meta property="og:description" content="158 jobs, 2027–2032. Which ones grow, which shrink, and whether each works with people or machines. Search any job.">
+<meta property="og:url" content="https://navidnajmabadi.github.io/job-growth-vs-ai/">
+<meta property="og:image" content="https://navidnajmabadi.github.io/job-growth-vs-ai/og.png">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scatter chart of 158 jobs: projected job growth against human versus machine work, by @navidn94">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@navidn94"><meta name="twitter:creator" content="@navidn94">
+<meta name="twitter:title" content="Job growth: human vs. machine work">
+<meta name="twitter:description" content="158 jobs, 2027–2032. Which ones grow, which shrink, and whether each works with people or machines. Search any job.">
+<meta name="twitter:image" content="https://navidnajmabadi.github.io/job-growth-vs-ai/og.png">
+<meta name="twitter:image:alt" content="Scatter chart of 158 jobs: projected job growth against human versus machine work, by @navidn94">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="avatar.jpg">
+<script>var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}if(t!=='system')document.documentElement.dataset.theme=t</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Fira+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0a0a0a);--surface:light-dark(#ffffff,#0a0a0a);--raised:light-dark(#f4f4f5,#18181b);
+ --ink:light-dark(#09090b,#fafafa);--mut:light-dark(#52525b,#a1a1aa);--line:light-dark(#e4e4e7,#27272a);--grid:light-dark(#f4f4f5,#141416);
+ --primary:light-dark(#09090b,#fafafa);--on-primary:light-dark(#fff,#09090b);
+ --up:light-dark(#2563eb,#60a5fa);--dn:light-dark(#ea580c,#fb923c);--up-t:light-dark(#1d4ed8,#93c5fd);--dn-t:light-dark(#c2410c,#fdba74);
+ --hl:light-dark(#d97706,#fbbf24);
+ --shadow:0 1px 2px rgb(15 23 42/.06),0 4px 16px rgb(15 23 42/.06);
+ --r:6px;--sp:clamp(10px,1.4vw,16px);
+ --sans:"Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Fira Code",ui-monospace,SFMono-Regular,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--sp);padding:calc(var(--sp) + env(safe-area-inset-top)) calc(var(--sp) + env(safe-area-inset-right)) calc(var(--sp) + env(safe-area-inset-bottom)) calc(var(--sp) + env(safe-area-inset-left))}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:8px}
+p,h1,h2,h3{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500}
+.card{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- header ---------- */
+header{padding-bottom:var(--sp);border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(260px,480px) auto;grid-template-areas:"me title search tools";align-items:center;gap:12px 16px}
+.me{grid-area:me;display:flex;align-items:center;gap:10px;text-decoration:none;border-radius:99px;padding:2px}
+.me img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 1px var(--line)}
+.me .who{display:flex;flex-direction:column;line-height:1.2}.me .who small{color:var(--mut);font-size:12.5px}
+.me b{font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:5px}
+.me:hover b{color:var(--primary)}
+.title{grid-area:title}
+h1{font-size:clamp(17px,1.9vw,24px);font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.title p{color:var(--mut);font-size:13.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.title p b{color:var(--ink);font-weight:600}
+.tools{grid-area:tools;display:flex;gap:8px;align-items:center}
+.btn{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.btn:hover{background:var(--raised);border-color:color-mix(in srgb,var(--mut) 40%,var(--line))}
+.seg{display:flex;gap:2px;padding:2px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface)}
+.seg button{width:38px;height:36px;border:0;border-radius:4px;background:none;display:grid;place-items:center;color:var(--mut);transition:background-color .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--raised);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ---------- search ---------- */
+.find{grid-area:search;position:relative}
+.field{position:relative;display:block}
+.field .ico{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--mut);pointer-events:none}
+input{font:inherit;font-size:16px;color:inherit;width:100%;height:46px;padding:0 92px 0 42px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:var(--mut);opacity:1}
+input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
+.kbd{position:absolute;right:10px;top:50%;translate:0 -50%;font:500 12px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px;pointer-events:none}
+.mode{position:absolute;right:50px;top:50%;translate:0 -50%;font:600 11px var(--mono);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary);display:none;pointer-events:none}
+.mode.on{display:block}.mode.bad{background:color-mix(in srgb,var(--dn) 16%,transparent);color:var(--dn-t)}
+.x{position:absolute;right:4px;top:50%;translate:0 -50%;width:38px;height:38px;border:0;background:none;border-radius:4px;color:var(--mut);display:none;place-items:center}
+.x:hover{background:var(--raised);color:var(--ink)}
+.find.has .x{display:grid}.find.has .kbd{display:none}
+#list{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:min(50dvh,380px);overflow:auto;margin:0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 40px rgb(15 23 42/.18)}
+#list[hidden]{display:none}
+#list .hd{padding:4px 10px 6px;font-size:12px;color:var(--mut)}
+#list button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;border:0;background:none;padding:8px 10px;border-radius:8px;min-height:44px;transition:background-color .12s}
+#list button:hover,#list button.act{background:var(--raised)}
+#list button:disabled{opacity:.4;cursor:not-allowed}
+#list .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .nm mark{background:color-mix(in srgb,var(--hl) 28%,transparent);color:inherit;border-radius:3px}
+#list .meta{display:flex;gap:10px;align-items:center;font-size:13px;white-space:nowrap;color:var(--mut)}
+#list .sim{font:600 11px var(--mono);padding:1px 6px;border-radius:99px;background:var(--raised);color:var(--mut)}
+#list .none{padding:14px 10px;color:var(--mut);font-size:14px}
+.pos{color:var(--up-t)}.neg{color:var(--dn-t)}
+
+/* ---------- main grid ---------- */
+main{display:grid;column-gap:clamp(16px,2.4vw,32px);grid-template-columns:minmax(0,1fr) clamp(300px,26vw,360px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"chart kpi" "chart detail" "chart ad";gap:var(--sp);min-height:0}
+.chart{grid-area:chart;display:flex;flex-direction:column;min-height:0;padding:0 0 6px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 2px 6px}
+.ysel button{width:auto!important;padding:0 12px;font-size:13px;font-weight:500;height:32px}.ysel button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);align-items:center;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:12px;height:12px}
+.link{border:0;background:none;color:var(--mut);font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:0 4px;min-height:36px;border-radius:8px}
+.link:hover{color:var(--ink)}
+#wrap{position:relative;flex:1;min-height:0;touch-action:manipulation}
+svg#c{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+svg text{fill:var(--mut);font:12px var(--sans)}
+svg .tk{font:500 11px var(--mono)}svg .q{font-weight:600;font-size:13px;fill:var(--ink);opacity:.8}svg .qc{font:500 11.5px var(--mono)}
+svg .h{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.d{stroke:var(--surface);stroke-width:1.2;opacity:.85;transition:opacity .18s}
+.d.u{fill:var(--up)}.d.n{fill:var(--dn)}
+.d.dim{opacity:.13}.d.off{opacity:.08}.d.hit{opacity:1;stroke:var(--ink);stroke-width:1.6}
+.d.sel{opacity:1;stroke:var(--hl);stroke-width:3}
+.ring{fill:none;stroke:var(--hl);stroke-width:1.5;opacity:.55}
+.lbl{font-weight:600!important;font-size:13px!important;fill:var(--ink)!important}
+#tip{position:absolute;pointer-events:none;background:var(--raised);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 28px rgb(15 23 42/.18);padding:8px 12px;font-size:13.5px;line-height:1.4;max-width:260px;border-radius:var(--r);z-index:5;width:max-content}
+#tip b{display:block;font-weight:600;margin-bottom:2px}#tip span{color:var(--mut)}
+
+/* ---------- KPI ---------- */
+.kpis{grid-area:kpi;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.kpi{padding:10px 0}
+.kpi small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
+.kpi .v{font:600 22px/1.25 var(--mono);letter-spacing:-.02em;margin-top:4px}
+.kpi .v em{font:500 12px var(--sans);color:var(--mut);font-style:normal;margin-left:4px;letter-spacing:0}
+
+/* ---------- detail ---------- */
+.detail{grid-area:detail;padding:4px 0 12px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+.detail h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.movers{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.movers button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;text-align:start;padding:8px;border-radius:8px;min-height:40px;font-size:14px;transition:background-color .12s}
+.movers button:hover{background:var(--raised)}
+.movers .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grp{display:flex;flex-direction:column;gap:4px;min-height:0}
+.grp h3{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;padding:0 8px}
+.hint{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:flex-start;margin-top:auto}
+.pick{display:flex;flex-direction:column;gap:12px;animation:fade .2s ease-out}
+.pick .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pick h3{font-size:18px;font-weight:600;line-height:1.25}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--raised);color:var(--mut);margin-top:6px}
+.chip i{width:8px;height:8px;border-radius:2px;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stats .stat{padding:8px}.stats .num{font-size:15px}
+.stat.on{box-shadow:inset 0 -2px 0 var(--hl)}
+.stat{background:var(--raised);border-radius:var(--r);padding:8px 10px}
+.stat small{display:block;color:var(--mut);font-size:12px}
+.stat .num{font-size:17px;font-weight:600}
+.meter small{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-bottom:6px}
+.track{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--dn),color-mix(in srgb,var(--line) 70%,var(--mut)) 41%,var(--up))}
+.track i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--hl);translate:-50% -50%;transition:left .25s ease-out}
+.occ{font-size:13px;color:var(--mut)}.why{font-size:12.5px;color:var(--mut);line-height:1.45}.occ b{color:var(--ink);font-weight:500}
+.reset{flex:none;height:40px;padding:0 14px;border-radius:var(--r);border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;transition:filter .15s}
+.reset:hover{filter:brightness(1.1)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- ad ---------- */
+.ad{grid-area:ad;border-radius:var(--r);padding:12px 14px;background:var(--raised);display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px 12px;align-items:center}
+.ad .tag{grid-column:1/-1;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ad img{width:44px;height:44px;border-radius:10px;display:block}
+.ad h2{font-size:15px;font-weight:600;line-height:1.3}
+.ad p{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.4}
+.adrow{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+.code{flex:1;font:600 13px var(--mono);letter-spacing:.05em;color:var(--ink);background:none;border:1px dashed var(--mut);border-radius:var(--r);padding:0 10px;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .15s}
+.code small{font:500 12px var(--sans);color:var(--mut);letter-spacing:0}
+.code:hover{background:var(--bg)}
+.cta{flex:none;text-decoration:none;background:#fbbc04;color:#1a1300;font-weight:600;font-size:14px;padding:0 16px;height:40px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--r);white-space:nowrap;transition:filter .15s}
+.cta:hover{filter:brightness(1.06)}
+
+/* ---------- dialog ---------- */
+dialog{width:min(680px,calc(100vw - 24px));max-height:min(86dvh,760px);border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0;box-shadow:0 24px 64px rgb(0 0 0/.3)}
+dialog::backdrop{background:rgb(2 6 23/.55)}
+.dlg{display:flex;flex-direction:column;max-height:inherit}
+.dlg header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dlg h2{font-size:18px;font-weight:600}
+.dlg .body{overflow:auto;padding:16px 20px 20px}
+.dlg p{color:var(--mut);font-size:14px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--mut);font-size:12.5px;position:sticky;top:-16px;background:var(--surface)}
+td.n,th.n{text-align:end;font-family:var(--mono)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"me title tools" "search search search"}.title{border:0;padding-left:0}}
+@media(max-width:900px){
+ .tools .btn span{display:none}.tools .btn{width:44px;padding:0}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"kpi" "chart" "detail" "ad"}
+ .kpis{grid-template-columns:repeat(4,1fr);column-gap:12px}.kpi{padding:6px 0}.kpi .v{font-size:17px}.kpi small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi .v em{display:none}
+ .detail{padding:2px 0 8px;gap:8px}.meter,.why{display:none}main{grid-template-rows:auto minmax(260px,1fr) auto auto}.detail>h2,.hint,.occ{display:none}
+ .movers-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.movers .nm{max-width:100%}.movers li:nth-child(n+2){display:none}.grp h3{font-size:12px;padding:0 4px}.movers button{padding:4px;min-height:44px;font-size:13px;flex-direction:column;align-items:flex-start;gap:0}
+ .pick{gap:8px}.pick h3{font-size:16px}.stat{padding:6px 8px}.stat .num{font-size:15px}.chip{margin-top:4px}
+ .ad{padding:10px 12px;grid-template-columns:40px minmax(0,1fr) auto;row-gap:8px}.ad img{width:40px;height:40px}.ad h2{font-size:14px}.ad p{font-size:12.5px}.adrow{grid-column:auto}.code{flex:none;height:40px}
+}
+@media(max-width:560px){
+ svg .q{font-size:11.5px}svg .qc{font-size:10.5px}
+ .seg button[data-m=system]{display:none}.tools .btn{width:40px;height:40px}.tools{gap:6px}h1{font-size:16px!important}
+ .ysel{flex:1 1 100%}.ysel button{flex:1;padding:0 4px!important;font-size:12.5px!important;white-space:nowrap}#lgsel{display:none!important}.chead{row-gap:4px}
+ body{gap:10px}.me .who{display:none}.me img{width:40px;height:40px}.title p{display:none}h1{font-size:17px}
+ .btn span{display:none}.btn{width:44px;padding:0}.seg button{width:34px}
+ .kbd{display:none}input{padding-right:84px}
+ .chart{padding:0 0 4px}.legend{gap:10px;font-size:12px}.link span{display:none}
+ .kpis{display:none}.meter{display:none}
+ .stats .stat.ai:not(.on){display:none}.stats{grid-template-columns:1fr 1fr}
+ .ad .tag{display:none}.ad{grid-template-columns:40px minmax(0,1fr)}.ad p{display:none}.adrow{grid-column:1/-1}.code{flex:1}.cta{padding:0 14px;font-size:13.5px}
+}
+@media(max-height:760px){.occ{display:none}.detail>h2{display:none}}
+@media(max-height:900px) and (max-width:900px){.kpis{display:none}.ad .tag,.ad p{display:none}}
+@media(max-height:720px) and (max-width:900px){.kpis{display:none}.meter{display:none}}
+/* ---------- onboarding ---------- */
+#ob{width:min(480px,calc(100vw - 24px));padding:0}
+.ob{display:flex;flex-direction:column;gap:14px;padding:18px 20px 20px}
+.obtop{display:flex;justify-content:space-between;align-items:center}
+.obstep{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--hl)}
+.obviz{background:var(--raised);border-radius:var(--r);padding:14px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.obviz svg{width:100%;height:auto;display:block;overflow:visible}
+.obviz svg text{font:12px var(--sans);fill:var(--mut)}.obviz svg .v{font:600 12px var(--mono);fill:var(--ink)}.obviz svg .e{font-weight:600;fill:var(--ink)}
+.ob h2{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.ob p{color:var(--mut);font-size:14.5px;line-height:1.55;margin:0}
+.ob p b{color:var(--ink);font-weight:600}
+.ob code{font:500 13px var(--mono);background:var(--raised);color:var(--ink);padding:1px 6px;border-radius:4px}
+.obnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
+.dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:width .2s,background-color .2s}.dots i.on{width:18px;background:var(--ink)}
+.obnav .btns{display:flex;gap:8px}
+.obnav .btn{height:40px}.obnav .reset{height:40px}
+.mock{display:flex;flex-direction:column;gap:8px}
+.mock .in{display:flex;align-items:center;gap:8px;height:36px;border:1px solid var(--line);border-radius:var(--r);padding:0 10px;background:var(--bg);font-size:14px}
+.mock .in .ico{width:15px;height:15px;color:var(--mut)}
+.mock .row{display:flex;justify-content:space-between;font-size:13px;padding:0 4px;color:var(--mut)}.mock .row b{color:var(--ink);font-weight:500}
+.mock .rx{font:600 10.5px var(--mono);padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up-t);margin-left:auto}
+.fin{display:flex;align-items:center;gap:12px}.fin img{width:52px;height:52px;border-radius:50%}.fin b{display:block;font-size:15px}.fin a{color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style></head><body>
+<header>
+ <a class="me" href="https://x.com/navidn94" target="_blank" rel="noopener me" aria-label="Follow @navidn94 on X">
+  <img src="avatar.jpg" width="44" height="44" alt="Navid">
+  <span class="who"><b>@navidn94 <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9.1L1 2h7l4.8 6.4L18.2 2Zm-1.2 18h1.9L7 3.9H5L17 20Z"/></svg></b><small>Follow on X</small></span>
+ </a>
+ <div class="title"><h1>Job growth: human vs. machine work</h1><p id="sub"></p></div>
+ <div class="find" id="find">
+  <label class="field"><span class="sr">Find a job</span>
+   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Search jobs · typos &amp; regex OK" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </label>
+  <span class="kbd" aria-hidden="true">/</span><span class="mode" id="mode"></span>
+  <button class="x" id="clr" type="button" aria-label="Clear search and enable all jobs"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <ul id="list" role="listbox" aria-label="Matching jobs" hidden></ul>
+ </div>
+ <div class="tools">
+  <button class="btn" id="guide" type="button" aria-label="Open the guide"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></svg><span>Guide</span></button>
+  <a class="btn" id="share" href="#" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9.1L1 2h7l4.8 6.4L18.2 2Zm-1.2 18h1.9L7 3.9H5L17 20Z"/></svg><span>Share</span></a>
+  <div class="seg" role="group" aria-label="Color theme">
+   <button data-m="system" aria-pressed="false" title="Match device" aria-label="Match device theme"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+   <button data-m="light" aria-pressed="false" title="Light mode" aria-label="Light mode"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+   <button data-m="dark" aria-pressed="false" title="Dark mode" aria-label="Dark mode"><svg class="ico" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="card chart" aria-label="Chart">
+  <div class="chead">
+   <div class="seg ysel" role="group" aria-label="Horizontal axis measure"><button data-y="hm" aria-pressed="true" title="How much the job works with people versus with computers and machines (O*NET)">Human ↔ Machine</button><button data-y="use" aria-pressed="false" title="How much people in each job actually use AI (Microsoft, 2025)">AI usage</button><button data-y="exp" aria-pressed="false" title="How many of each job’s tasks AI could speed up (OpenAI, 2023)">AI exposure</button></div>
+   <div class="legend"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="var(--up)"/></svg>Growing</span><span><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" fill="var(--dn)" transform="rotate(45 6 6)"/></svg>Shrinking</span><span id="lgsel" hidden><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--hl)" stroke-width="2.5"/></svg>Selected</span></div>
+   <button class="link" id="about" type="button"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sources &amp; all 158 jobs</span></button>
+  </div>
+  <div id="wrap"><svg id="c" role="img" aria-label="Scatter chart of 158 jobs by projected net growth, 2027 to 2032, and AI dependency. Open Sources for the full table."></svg><div id="tip" hidden></div></div>
+ </section>
+ <div class="kpis" id="kpis"></div>
+ <section class="card detail" id="detail" aria-live="polite"></section>
+ <aside class="ad" aria-label="Sponsored">
+  <div class="tag">Sponsored</div>
+  <img src="vinote.png" width="44" height="44" alt="ViNote logo">
+  <div><h2>Lots of meetings? Try ViNote</h2><p>Meeting copilot for Google Meet, Zoom and Teams: live transcript, AI minutes, tasks and decisions.</p></div>
+  <div class="adrow"><button class="code" id="code" type="button" aria-label="Copy discount code FIRST100">FIRST100<svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+  <a class="cta" href="https://vinote.vivision.ca/?utm_source=jobs-ai-chart&amp;utm_medium=banner&amp;utm_campaign=first100" target="_blank" rel="noopener sponsored">Get ViNote<svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ </aside>
+</main>
+<dialog id="ob" aria-labelledby="obt"><div class="ob">
+ <div class="obtop"><span class="obstep" id="obstep"></span><button class="link" id="obskip" type="button">Skip</button></div>
+ <div class="obviz" id="obviz"></div>
+ <div><h2 id="obt"></h2></div><p id="obp"></p>
+ <div class="obnav"><div class="dots" id="obdots" aria-hidden="true"></div><div class="btns"><button class="btn" id="obback" type="button">Back</button><button class="reset" id="obnext" type="button">Next</button></div></div>
+</div></dialog>
+<dialog id="dlg" aria-labelledby="dlgt"><div class="dlg">
+ <header><h2 id="dlgt">Sources and all 158 jobs</h2><form method="dialog"><button class="btn" style="width:44px;padding:0" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></form></header>
+ <div class="body">
+  <p>Growth: World Economic Forum, Future of Jobs Report 2027, Figure 2.2. None of the other scores is a WEF figure. All are matched to WEF job titles by hand through US occupations.</p>
+  <p><b>Human ↔ Machine (default view).</b> From O*NET 29.1 Work Activities (US Department of Labor, CC BY 4.0), which rate how important each activity is to every US occupation. Machine side: the higher of “Working with Computers” and “Controlling Machines and Processes”. Human side: the average of “Assisting and Caring for Others”, “Establishing and Maintaining Interpersonal Relationships” and “Performing for or Working Directly with the Public”. The score is machine minus human, scaled 0–100 across all US occupations, so 0 = most human and 100 = most machine; the line at 50 marks balanced work. A few occupations have no ratings in this release and use the closest rated one (for example, software developers use QA testers and web developers).</p>
+  <p><b>AI usage.</b> From Microsoft Research, “Working with AI: Measuring the Applicability of Generative AI to Occupations” (Tomlinson et al., 2025), based on about 200,000 anonymized Bing Copilot conversations. Their AI applicability score says how often and how successfully people use AI for each occupation’s work activities. Each job here takes the average score of the US occupations it is matched to, scaled so 100 = the highest of 785 occupations (interpreters and translators). The middle line is the typical (median) US occupation, at 29. Data: <a href="https://github.com/microsoft/working-with-ai" target="_blank" rel="noopener">github.com/microsoft/working-with-ai</a>, CC BY 4.0. It counts chatbot-style AI only, not AI built into machines or security tools.</p>
+  <p><b>AI exposure (second view).</b> The score estimates how much of a job’s task list a language model, or software built on one, could speed up substantially. It measures exposure, not actual use, and leaves out robotics and other AI that isn’t language-based. The quadrants split at 0% growth and a score of 50.</p>
+  <p><b>Why some tech jobs score low.</b> A high score means a chatbot could do much of the work, not that the job builds AI. Process automation specialists, for example, are matched to mechatronics technicians and industrial engineers, whose tasks are mostly installing, testing and fixing equipment, so they score 43. The data is from 2023, before AI agents became common, so the scores may understate exposure today.</p>
+  <table><thead><tr><th>Job</th><th class="n">Net growth</th><th class="n">Machine</th><th class="n">AI usage</th><th class="n">AI exposure</th></tr></thead><tbody id="tb"></tbody></table>
+ </div>
+</div></dialog>
+<script>
+(()=>{
+const D=[["Security management specialists",44.0,42,["Security Managers","First-Line Supervisors of Security Workers"],15,54],["Process automation specialists",43.1,43,["Electro-Mechanical and Mechatronics Technologists and Technicians","Industrial Engineers"],43,81],["AI and machine learning specialists",37.8,62,["Data Scientists","Computer and Information Research Scientists"],53,90],["Internet of things specialists",35.3,57,["Computer Network Architects","Computer Hardware Engineers"],58,88],["Data warehousing specialists",35.1,82,["Data Warehousing Specialists"],63,95],["Information security analysts",33.6,60,["Information Security Analysts"],45,92],["Mathematicians, actuaries and statisticians",33.2,70,["Actuaries","Mathematicians","Statisticians"],58,90],["Nurses",32.7,36,["Registered Nurses"],25,39],["Full stack engineers",32.1,72,["Software Developers","Web Developers"],64,93],["Big data specialists",31.0,70,["Data Scientists","Database Architects"],68,92],["Broadcasting technicians",28.6,37,["Broadcast Technicians"],28,78],["Autonomous and electric vehicle specialists",27.7,36,["Automotive Engineers","Automotive Service Technicians and Mechanics"],39,72],["Solar energy installation and system engineers",25.6,29,["Solar Energy Systems Engineers","Solar Photovoltaic Installers"],38,69],["Data analysts and scientists",25.0,67,["Data Scientists"],73,89],["Environmental engineers",24.8,53,["Environmental Engineers"],42,65],["Digital transformation specialists",24.7,53,["Computer and Information Systems Managers","Information Technology Project Managers"],46,85],["Robotics engineers",24.5,53,["Robotics Engineers"],43,83],["Renewable energy engineers",24.3,48,["Wind Energy Engineers","Solar Energy Systems Engineers"],43,83],["Fintech engineers",23.6,67,["Software Developers","Financial Quantitative Analysts"],53,82],["Data engineers",23.2,69,["Database Architects","Business Intelligence Analysts"],68,92],["Sustainability specialists",22.4,56,["Sustainability Specialists","Chief Sustainability Officers"],38,60],["Special education teachers",22.4,30,["Special Education Teachers, Secondary School"],40,46],["Energy engineers",22.2,52,["Energy Engineers, Except Wind and Solar"],43,83],["Blockchain developers",20.7,75,["Blockchain Engineers"],61,82],["Social work and counselling professionals",20.3,28,["Child, Family, and School Social Workers","Mental Health Counselors","Educational, Guidance, and Career Counselors and Advisors"],57,46],["Entertainers and performers, sports and related workers",19.6,15,["Actors","Musicians and Singers","Athletes and Sports Competitors"],30,20],["Power production plant operators",18.9,17,["Power Plant Operators"],13,76],["Renewable energy technicians",18.7,8,["Wind Turbine Service Technicians","Solar Photovoltaic Installers"],29,70],["Business intelligence analysts",18.7,64,["Business Intelligence Analysts"],73,89],["Database and network professionals",18.6,69,["Database Administrators","Network and Computer Systems Administrators"],56,90],["Public relations professionals",18.6,69,["Public Relations Specialists"],74,52],["Devops engineer",18.4,64,["Software Developers","Network and Computer Systems Administrators"],54,93],["Media and communication workers",18.4,64,["News Analysts, Reporters, and Journalists","Editors"],76,66],["Industrial engineers",18.4,57,["Industrial Engineers"],51,78],["Civil engineers",18.2,41,["Civil Engineers"],42,69],["System engineers",18.1,64,["Computer Systems Analysts","Computer Systems Engineers/Architects"],62,82],["Digital marketing and strategy specialists",17.5,54,["Market Research Analysts and Marketing Specialists","Marketing Managers"],55,75],["Health technologists and technicians",17.4,24,["Medical and Clinical Laboratory Technicians","Radiologic Technologists and Technicians","Medical Assistants"],19,52],["Chefs and cooks",17.3,19,["Chefs and Head Cooks","Cooks, Restaurant"],33,43],["Risk management specialists",17.2,56,["Financial Risk Specialists"],49,82],["Personal care workers",16.7,15,["Home Health Aides","Personal Care Aides","Nursing Assistants"],9,29],["Pharmacists",16.1,41,["Pharmacists"],57,55],["Electrical engineers",15.5,48,["Electrical Engineers"],22,92],["Construction laborers",14.9,4,["Construction Laborers"],6,68],["Investment fund managers",14.6,45,["Financial Managers"],30,73],["Sales, account, and relationship managers",14.4,53,["Sales Managers","Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel"],62,58],["Life scientists",14.1,44,["Biologists","Medical Scientists, Except Epidemiologists","Microbiologists"],41,77],["Construction trades workers",14.0,9,["Carpenters","Brickmasons and Blockmasons","Electricians","Plumbers, Pipefitters, and Steamfitters"],19,50],["Organisational development specialists",13.7,51,["Management Analysts","Training and Development Specialists"],60,61],["Project managers",13.7,48,["Project Management Specialists"],37,71],["Supply chain and logistics specialists",13.7,48,["Logisticians","Transportation, Storage, and Distribution Managers"],37,71],["Architects and surveyors",13.7,46,["Architects, Except Landscape and Naval","Surveyors"],33,73],["Strategic advisors",13.6,45,["Management Analysts"],72,63],["Paramedical and emergency medical technicians",13.0,19,["Emergency Medical Technicians","Paramedics"],16,41],["Hotel and restaurant managers",13.0,41,["Food Service Managers","Lodging Managers"],28,48],["Chemical engineers",13.0,40,["Chemical Engineers"],35,85],["Generalist medical practitioners",12.7,41,["Family Medicine Physicians","General Internal Medicine Physicians"],33,41],["Specialist medical practitioners",12.2,30,["Anesthesiologists","Dermatologists","Cardiologists"],19,44],["Chemical processing plant operators",12.1,13,["Chemical Equipment Operators and Tenders","Chemical Plant and System Operators"],14,78],["Food scientists and technologists",11.8,42,["Food Scientists and Technologists"],53,71],["University and higher education teachers",11.5,48,["Business Teachers, Postsecondary","Computer Science Teachers, Postsecondary","History Teachers, Postsecondary"],70,66],["Arbitrators, mediators, and conciliators",11.4,44,["Arbitrators, Mediators, and Conciliators"],23,58],["Medical and health services manager",11.3,40,["Medical and Health Services Managers"],33,60],["Biochemical and biomedical engineers",11.1,56,["Bioengineers and Biomedical Engineers"],61,85],["Sales representatives, wholesale and manufacturing",11.0,66,["Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products"],62,52],["Heavy truck and bus drivers",11.0,21,["Heavy and Tractor-Trailer Truck Drivers","Bus Drivers, Transit and Intercity"],33,40],["Product managers",11.0,51,["Information Technology Project Managers","Project Management Specialists","Marketing Managers"],45,74],["Mechanical engineers",10.7,41,["Mechanical Engineers"],52,84],["Light truck or delivery services drivers",10.6,31,["Light Truck Drivers"],24,48],["Mechanics",10.5,8,["Automotive Service Technicians and Mechanics"],25,60],["Primary school and early childhood teachers",10.4,29,["Elementary School Teachers, Except Special Education","Preschool Teachers, Except Special Education"],35,32],["Food processing workers",10.3,7,["Food Batchmakers","Meat, Poultry, and Fish Cutters and Trimmers"],25,69],["Environmental protection professionals",10.3,61,["Environmental Scientists and Specialists, Including Health"],35,75],["Psychologists and psychiatrists",10.1,47,["Clinical and Counseling Psychologists","Psychiatrists"],38,26],["Petroleum and natural gas refining plant operators",9.8,18,["Petroleum Pump System Operators, Refinery Operators, and Gaugers"],12,79],["Gardeners, horticultural and nursery workers",9.8,7,["Landscaping and Groundskeeping Workers","Farmworkers and Laborers, Crop, Nursery, and Greenhouse"],9,57],["Electronics and telecommunications installers and repairers",9.7,24,["Telecommunications Equipment Installers and Repairers, Except Line Installers"],37,64],["Home appliance installers and repairers",9.7,13,["Home Appliance Repairers"],25,40],["Mining, petroleum and other extraction workers",9.6,2,["Continuous Mining Machine Operators","Roustabouts, Oil and Gas"],5,74],["Online merchants",9.5,59,["Online Merchants"],44,71],["Securities and finance dealers and brokers",9.3,56,["Securities, Commodities, and Financial Services Sales Agents"],47,67],["Financial and investment advisers",9.0,59,["Personal Financial Advisors"],72,61],["Vocational education teachers",8.4,40,["Career/Technical Education Teachers, Secondary School","Career/Technical Education Teachers, Postsecondary"],37,45],["Forestry workers",8.1,9,["Forest and Conservation Workers","Logging Equipment Operators"],8,61],["Online learning managers",7.9,51,["Instructional Coordinators"],64,58],["Agricultural workers",7.9,6,["Farmworkers and Laborers, Crop, Nursery, and Greenhouse","Agricultural Equipment Operators","Farmworkers, Farm, Ranch, and Aquacultural Animals"],18,56],["Social media strategist",7.7,61,["Search Marketing Strategists","Public Relations Specialists"],73,68],["ICT operations and user support technicians",7.6,64,["Computer User Support Specialists"],68,86],["Software and applications developers",7.5,66,["Software Developers"],57,93],["Food and beverage serving workers",7.5,14,["Waiters and Waitresses","Fast Food and Counter Workers"],43,35],["Occupational health and safety specialists",7.1,35,["Occupational Health and Safety Specialists"],30,59],["Fashion designers",7.1,38,["Fashion Designers"],55,64],["Manufacturing, mining, construction, and distribution managers",6.9,44,["Industrial Production Managers","Construction Managers","Transportation, Storage, and Distribution Managers","Architectural and Engineering Managers"],32,71],["Secondary education teachers",6.7,34,["Secondary School Teachers, Except Special and Career/Technical Education"],36,48],["Baristas",6.5,14,["Baristas"],33,43],["Fishing and hunting workers",6.5,3,["Fishing and Hunting Workers"],13,51],["Firefighters",6.4,11,["Firefighters"],14,41],["Economists",6.2,48,["Economists"],67,90],["Janitors and other building cleaners",6.1,2,["Janitors and Cleaners, Except Maids and Housekeeping Cleaners","Maids and Housekeeping Cleaners"],12,35],["Drafters, engineering technicians, and mapping technicians",5.7,47,["Architectural and Civil Drafters","Electrical and Electronic Engineering Technologists and Technicians","Surveying and Mapping Technicians"],44,85],["Advertising professionals",5.5,56,["Advertising Sales Agents","Advertising and Promotions Managers"],55,62],["Sales and purchasing agents and brokers",5.3,42,["Purchasing Agents, Except Wholesale, Retail, and Farm Products","Real Estate Sales Agents"],48,52],["Security guards",5.1,21,["Security Guards"],28,39],["Social scientists and related workers",5.1,52,["Sociologists","Anthropologists and Archeologists","Political Scientists"],59,69],["Database administrators",4.9,77,["Database Administrators"],60,88],["Car, van and motorcycle drivers",4.6,24,["Shuttle Drivers and Chauffeurs","Taxi Drivers"],30,31],["Regulatory and government associate professionals",4.5,65,["Compliance Officers"],40,62],["Management and organisation analysts",4.5,45,["Management Analysts"],72,63],["Event managers",4.4,43,["Meeting, Convention, and Event Planners"],30,55],["Judicial law clerks",4.2,48,["Judicial Law Clerks"],15,70],["Transportation inspectors",3.8,38,["Transportation Inspectors"],27,56],["Training and development specialists",3.4,57,["Training and Development Specialists"],49,59],["Compliance officers",3.2,65,["Compliance Officers"],40,62],["Writers and authors",3.1,84,["Writers and Authors"],92,63],["General and operations managers",2.9,43,["General and Operations Managers"],22,67],["Claims adjusters, examiners, and investigators",2.9,50,["Claims Adjusters, Examiners, and Investigators"],42,67],["Managing directors and chief executives",2.9,40,["Chief Executives"],32,50],["UI and UX designers",2.7,76,["Web and Digital Interface Designers"],60,90],["Law enforcement workers",2.7,24,["Police and Sheriff's Patrol Officers"],29,51],["Assembly and factory workers",2.7,16,["Team Assemblers"],23,68],["Water transportation workers",2.5,13,["Sailors and Marine Oilers","Captains, Mates, and Pilots of Water Vessels"],20,69],["Human resources professionals",2.5,62,["Human Resources Specialists"],41,62],["Commercial and industrial designers",2.4,44,["Commercial and Industrial Designers"],42,84],["Concierges",1.8,58,["Concierges"],76,45],["Printing and related trades workers",1.8,14,["Printing Press Operators","Print Binding and Finishing Workers"],16,75],["Garment and related trades workers",0.8,7,["Sewing Machine Operators","Tailors, Dressmakers, and Custom Sewers"],9,69],["Religious professionals",0.7,29,["Clergy"],57,28],["Lawyers",0.7,45,["Lawyers"],37,52],["Marketing professionals",0.5,54,["Marketing Managers","Market Research Analysts and Marketing Specialists"],55,75],["Transportation attendants and conductors",0.1,20,["Passenger Attendants","Baggage Porters and Bellhops"],58,20],["Financial analysts",-0.1,48,["Financial and Investment Analysts"],57,82],["Finance and insurance clerks",-0.1,62,["Bookkeeping, Accounting, and Auditing Clerks","Insurance Claims and Policy Processing Clerks"],56,72],["Sheet and structural metal workers",-1.3,5,["Sheet Metal Workers"],13,33],["Credit and loans officers",-1.6,62,["Loan Officers"],50,61],["Shop salespersons",-1.9,35,["Retail Salespersons"],61,34],["Business services and administration managers",-4.1,45,["Administrative Services Managers"],18,57],["Title examiners, abstractors, and searchers",-5.9,56,["Title Examiners, Abstractors, and Searchers"],14,84],["Paralegals and legal assistants",-6.5,49,["Paralegals and Legal Assistants"],12,71],["Survey researchers",-8.3,64,["Survey Researchers","Interviewers, Except Eligibility and Loan"],37,74],["Recruiters",-9.7,62,["Human Resources Specialists"],41,62],["Accountants and auditors",-9.7,54,["Accountants and Auditors"],40,73],["Graphic designers",-10.5,46,["Graphic Designers"],46,77],["Insurance underwriters",-11.7,54,["Insurance Underwriters"],33,76],["Executive assistants",-12.8,70,["Executive Secretaries and Executive Administrative Assistants"],53,58],["Street and door-to-door sales workers",-13.7,39,["Door-to-Door Sales Workers, News and Street Vendors, and Related Workers"],52,39],["Telemarketers",-14.2,67,["Telemarketers"],82,45],["Handicraft workers",-15.4,24,["Craft Artists"],40,49],["Cashiers",-15.5,28,["Cashiers"],61,37],["Customer service workers",-15.8,64,["Customer Service Representatives"],83,64],["Software testers",-16.1,75,["Software Quality Assurance Analysts and Testers"],67,93],["Legal secretaries",-16.7,73,["Legal Secretaries and Administrative Assistants"],42,63],["Bank tellers and related clerks",-20.3,44,["Tellers"],51,50],["Accounting, bookkeeping and payroll clerks",-20.9,61,["Bookkeeping, Accounting, and Auditing Clerks","Payroll and Timekeeping Clerks"],47,74],["Administrative assistants",-21.6,61,["Secretaries and Administrative Assistants, Except Legal, Medical, and Executive"],52,66],["Web developers",-21.9,78,["Web Developers"],72,93],["Material-recording and stock-keeping clerks",-24.6,31,["Shipping, Receiving, and Inventory Clerks","Stockers and Order Fillers"],30,46],["Data entry clerks",-25.5,70,["Data Entry Keyers"],64,80],["Postal workers",-29.8,23,["Postal Service Clerks","Postal Service Mail Carriers","Postal Service Mail Sorters, Processors, and Processing Machine Operators"],27,42]];
+const $=id=>document.getElementById(id),svg=$('c'),wrap=$('wrap'),tip=$('tip'),inp=$('q'),list=$('list'),det=$('detail'),root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const fmt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
+const MED=29;
+const items=D.map((d,i)=>({i,name:d[0],g:d[1],ai:d[2],occ:d[3],u:d[4],hm:d[5],lc:d[0].toLowerCase()}));
+let ym='hm';
+const M={hm:{k:'hm',name:'Human ↔ Machine',short:'Machine',split:50,lo:'human work',hi:'machine work',slo:'human',shi:'machine',axis:'← Human work · Machine work →',mid:'balanced (50)'},
+ use:{k:'u',name:'AI usage',short:'AI use',split:MED,lo:'low AI use',hi:'high AI use',slo:'low AI',shi:'high AI',axis:'AI usage at work →',mid:'typical US job ('+MED+')'},
+ exp:{k:'ai',name:'AI exposure',short:'Exposure',split:50,lo:'low AI exposure',hi:'high AI exposure',slo:'low exp.',shi:'high exp.',axis:'AI exposure score →',mid:'score 50'}};
+const yv=d=>d[M[ym].k],SPLIT=()=>M[ym].split;
+const byG=[...items].sort((a,b)=>b.g-a.g);byG.forEach((it,r)=>it.rank=r+1);
+const N=items.length,nGr=items.filter(d=>d.g>=0).length,nSh=N-nGr;
+const cnt=(u,h)=>items.filter(d=>(d.g>=0)==u&&(yv(d)>=SPLIT())==h).length;
+const pc=u=>Math.round(100*cnt(u,true)/(cnt(u,true)+cnt(u,false)));
+const avg=items.reduce((s,d)=>s+d.g,0)/N;
+const quad=d=>(d.g>=0?'Growing':'Shrinking')+', '+(yv(d)>=SPLIT()?M[ym].hi:M[ym].lo);
+const icon=p=>`<svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px">${p}</svg>`;
+const subline=()=>{$('sub').innerHTML=ym==='hm'?`<b>${pc(true)}%</b> of growing jobs are mostly machine work, and so are <b>${pc(false)}%</b> of shrinking ones.`:ym==='use'?`<b>${pc(false)}%</b> of shrinking jobs use AI more than the typical US job, against <b>${pc(true)}%</b> of growing ones.`:`<b>${pc(false)}%</b> of shrinking jobs score high on AI exposure, against <b>${pc(true)}%</b> of growing ones.`};subline();
+$('kpis').innerHTML=[
+ ['Jobs tracked',N,'2027–32'],['Growing',nGr,'of '+N],['Shrinking',nSh,'of '+N],['Average growth',fmt(avg),'net']
+].map(([k,v,e])=>`<div class="card kpi"><small>${k}</small><div class="v">${v}<em>${e}</em></div></div>`).join('');
+$('tb').innerHTML=byG.map(d=>`<tr><td>${esc(d.name)}</td><td class="n ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</td><td class="n">${d.hm}</td><td class="n">${d.u}</td><td class="n">${d.ai}</td></tr>`).join('');
+
+/* ---------- theme ---------- */
+const mbtn=[...document.querySelectorAll('.seg button[data-m]')];
+function theme(m,save){if(m==='system')root.removeAttribute('data-theme');else root.dataset.theme=m;mbtn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(save)try{localStorage.setItem('theme',m)}catch(e){}}
+let saved='dark';try{saved=localStorage.getItem('theme')||'dark'}catch(e){}
+theme(saved,false);mbtn.forEach(b=>b.onclick=()=>theme(b.dataset.m,true));
+
+/* ---------- Y-axis toggle ---------- */
+const ybtn=[...document.querySelectorAll('.ysel button')];
+function setMode(m){ym=m;ybtn.forEach(x=>x.setAttribute('aria-pressed',x.dataset.y===m));subline();layout();if(inp.value.trim()&&sel<0)renderList()}
+ybtn.forEach(b=>b.onclick=()=>setMode(b.dataset.y));
+
+/* ---------- share / about / code ---------- */
+$('share').href='https://x.com/intent/post?text='+encodeURIComponent('Which jobs grow, which shrink: human work or machine work? 158 jobs, 2027–2032 via @navidn94')+'&url='+encodeURIComponent('https://navidnajmabadi.github.io/job-growth-vs-ai/');
+$('about').onclick=()=>$('dlg').showModal();
+$('code').onclick=async e=>{const b=e.currentTarget,h=b.innerHTML;try{await navigator.clipboard.writeText('FIRST100');b.textContent='Copied';setTimeout(()=>b.innerHTML=h,1500)}catch(_){}};
+
+/* ---------- fuzzy + regex search ---------- */
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]}
+const words=s=>s.split(/[^a-z0-9]+/).filter(Boolean);
+function fuzzy(q,name){const qw=words(q),nw=words(name);if(!qw.length)return 0;let tot=0;
+ for(const w of qw){let best=0;for(const n of nw){let s;if(n.startsWith(w))s=.9+.1*w.length/n.length;else if(w.length<3)s=0;else s=1-lev(w,n)/Math.max(w.length,n.length);if(s>best)best=s}tot+=best}
+ return tot/qw.length}
+let rxNow=null;
+function search(q){q=q.trim();rxNow=null;if(!q)return{res:[],mode:''};
+ let rx=null,mode='';if(/[\\^$.*+?()[\]{}|]/.test(q)){try{rx=new RegExp(q,'i');mode='regex'}catch(e){mode='bad regex · fuzzy'}}
+ rxNow=rx||new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+ const ql=q.toLowerCase(),out=[];
+ for(const it of items){let s=0,how='';
+  if(rx){if(rx.test(it.name)){s=1;how='regex'}}
+  else if(it.lc.includes(ql)){s=1;how='match'}
+  else{s=fuzzy(ql,it.lc);how='~'}
+  if(s>=.6)out.push({it,s,how})}
+ out.sort((a,b)=>b.s-a.s||b.it.g-a.it.g);return{res:out,mode}}
+const markName=n=>{if(!rxNow)return esc(n);const m=n.match(rxNow);if(!m||!m[0])return esc(n);const k=m.index;return esc(n.slice(0,k))+'<mark>'+esc(m[0])+'</mark>'+esc(n.slice(k+m[0].length))};
+
+/* ---------- state ---------- */
+let sel=-1,res=[],act=-1,hov=-1,W=0,H=0,P=[],dots=[];
+const hits=()=>new Set(res.map(r=>r.it.i));
+
+/* ---------- chart ---------- */
+const GMIN=-33,GMAX=47;
+function layout(){
+ const r=wrap.getBoundingClientRect();W=r.width;H=r.height;if(W<10||H<10)return;
+ const sm=W<520,mL=sm?40:46,mR=14,mT=6,mB=sm?36:40,X=v=>mL+v/100*(W-mL-mR),Y=v=>mT+(1-(v-GMIN)/(GMAX-GMIN))*(H-mT-mB),rad=sm?3.8:4.8;
+ const xs=X(SPLIT()),y0=Y(0),B=H-mB,R=W-mR;
+ const t=(x,y,c,a,s)=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+ const yt=(sm||H<420)?[-30,-15,0,15,30,45]:[-30,-20,-10,0,10,20,30,40];
+ let o=`<rect x="${mL}" y="${y0}" width="${R-mL}" height="${B-y0}" fill="var(--dn)" opacity=".06"/>`
+ +[0,25,50,75,100].map(v=>`<path d="M${X(v)} ${mT}V${B}" stroke="var(--grid)"/>`).join('')+yt.map(v=>`<path d="M${mL} ${Y(v)}H${R}" stroke="var(--grid)"/>`).join('')
+ +`<path d="M${mL} ${y0}H${R}M${xs} ${mT}V${B}" stroke="var(--mut)" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 4"/>`
+ +[0,25,50,75,100].map(v=>t(X(v),B+15,'tk','middle',v)).join('')
+ +yt.map(v=>t(mL-6,Y(v)+4,'tk','end',(v>0?'+':v<0?'−':'')+Math.abs(v)+'%')).join('')
+ +t((mL+R)/2,H-4,'','middle',M[ym].axis)+t(xs+5,B-6,'tk h','start',M[ym].mid)
+ +`<text transform="translate(9 ${(mT+B)/2}) rotate(-90)" text-anchor="middle">Net job growth, 2027–2032 →</text>`
+ +[[0,1],[1,1],[0,0],[1,0]].map(([hi,up])=>{const n=(up?'Growing':'Shrinking')+' · '+(sm?(hi?M[ym].shi:M[ym].slo):(hi?M[ym].hi:M[ym].lo)),x=hi?R-10:mL+10,y=up?mT+20:B-30,k=hi?'end':'start';return t(x,y,'q h',k,n)+t(x,y+16,'qc h',k,cnt(!!up,!!hi)+' jobs')}).join('');
+ P=items.map(d=>({x:X(yv(d)),y:Y(d.g)}));
+ const s=rad*1.55;
+ o+='<g id="dg">'+items.map((d,i)=>{const p=P[i];return d.g>=0?`<circle class="d u" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad}"/>`:`<rect class="d n" x="${(p.x-s/2).toFixed(1)}" y="${(p.y-s/2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" transform="rotate(45 ${p.x.toFixed(1)} ${p.y.toFixed(1)})"/>`}).join('')+'</g><g id="lb"></g>';
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;dots=[...svg.querySelectorAll('.d')];paint()}
+
+function paint(){
+ const hs=hits(),q=inp.value.trim(),g=$('dg');
+ dots.forEach((e,i)=>{const c=['d',items[i].g>=0?'u':'n'];
+  if(sel>=0)c.push(i===sel?'sel':'off');else if(q)c.push(hs.has(i)?'hit':'dim');else if(i===hov)c.push('hit');
+  e.setAttribute('class',c.join(' '))});
+ if(g){[...dots].filter(e=>/hit|sel/.test(e.getAttribute('class'))).forEach(e=>g.appendChild(e))}
+ $('lgsel').hidden=sel<0;$('find').classList.toggle('has',!!inp.value||sel>=0);
+ const lb=$('lb');if(!lb)return;
+ const show=sel>=0?[sel]:(q&&res.length<=5?res.map(r=>r.it.i):[]);
+ lb.innerHTML=(sel>=0?`<circle class="ring" cx="${P[sel].x}" cy="${P[sel].y}" r="13"/>`:'')+show.map(i=>{const p=P[i],right=p.x>W*.62,low=p.y<34;return `<text class="lbl h" x="${(p.x+(right?-12:12)).toFixed(1)}" y="${(p.y+(low?20:-11)).toFixed(1)}" text-anchor="${right?'end':'start'}">${esc(items[i].name)}</text>`}).join('');
+ renderDetail()}
+
+function renderDetail(){
+ if(sel>=0){const d=items[sel],pos=(d.g-GMIN)/(GMAX-GMIN)*100,col=d.g>=0?'var(--up)':'var(--dn)';
+  det.innerHTML=`<div class="pick"><div class="top"><div><h3>${esc(d.name)}</h3><span class="chip"><i style="background:${col}"></i>${quad(d)} · rank #${d.rank}</span></div><button type="button" class="reset" id="rst">${icon('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>')}Enable all</button></div>
+  <div class="stats"><div class="stat"><small>Net growth</small><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span></div>${['hm','use','exp'].map(m=>`<div class="stat ai${ym===m?' on':''}"><small>${M[m].short}</small><span class="num">${d[M[m].k]}<span style="color:var(--mut);font-size:12px">/100</span></span></div>`).join('')}</div>
+  <p class="why">${{hm:'Human ↔ Machine = how much this job works with computers and machines versus caring for and dealing with people (O*NET, US Dept of Labor). 0 = pure human work, 100 = pure machine work.',use:'AI usage = how much people in this job actually use AI at work, from Microsoft Copilot data (2025). 100 = the most AI-using US job.',exp:'AI exposure = share of this job’s tasks a language model could speed up (OpenAI, 2023). Hands-on tasks score low.'}[ym]}</p><div class="meter"><small><span>−30%</span><span>0%</span><span>+45%</span></small><div class="track"><i style="left:${pos}%"></i></div></div>
+  <p class="occ">Matched to: <b>${esc(d.occ.join(', '))}</b></p></div>`;$('rst').onclick=reset;return}
+ const row=d=>`<li><button type="button" data-i="${d.i}"><span class="nm">${esc(d.name)}</span><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span></button></li>`;
+ det.innerHTML=`<h2>Biggest movers</h2><div class="movers-wrap"><div class="grp"><h3 class="pos">${icon('<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>')}Fastest growing</h3><ul class="movers">${byG.slice(0,3).map(row).join('')}</ul></div>
+ <div class="grp"><h3 class="neg">${icon('<path d="m3 7 6 6 4-4 8 8M15 17h6v-6"/>')}Steepest decline</h3><ul class="movers">${byG.slice(-3).reverse().map(row).join('')}</ul></div></div>
+ <p class="hint">${icon('<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>')}Search or tap any dot. Picking one job disables the rest.</p>`;
+ det.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+
+/* ---------- interaction ---------- */
+function near(e){const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,lim=e.pointerType==='touch'?22:14;let b=-1,bd=lim*lim;
+ P.forEach((p,i)=>{if(sel>=0&&i!==sel)return;const d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;b=i}});return b}
+function tipAt(i){if(i<0){tip.hidden=true;return}const d=items[i],p=P[i];tip.hidden=false;
+ tip.innerHTML=`<b>${esc(d.name)}</b><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span> <span>net growth</span><br><span>Machine </span><span class="num" style="color:var(--ink)">${d.hm}</span><span> · AI use </span><span class="num" style="color:var(--ink)">${d.u}</span><span> · Exposure </span><span class="num" style="color:var(--ink)">${d.ai}</span>`;
+ const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(0,Math.min(W-w,p.x-w/2))+'px';tip.style.top=(p.y-h-14<0?p.y+14:p.y-h-14)+'px'}
+function pick(i){sel=i;inp.value=items[i].name;closeList();tipAt(-1);hov=-1;paint()}
+function reset(){sel=-1;act=-1;inp.value='';res=[];hov=-1;$('mode').className='mode';closeList();tipAt(-1);paint()}
+svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const i=near(e);if(i!==hov){hov=sel>=0?-1:i;tipAt(i);svg.style.cursor=i>=0?'pointer':'default';if(sel<0&&!inp.value.trim())paint()}});
+svg.addEventListener('pointerleave',()=>{hov=-1;tipAt(-1);if(sel<0&&!inp.value.trim())paint()});
+svg.addEventListener('pointerdown',e=>{const i=near(e);if(i>=0&&sel<0)pick(i);else if(i<0&&sel>=0)reset();else if(i>=0)tipAt(i)});
+
+function openList(){list.hidden=false;inp.setAttribute('aria-expanded','true')}
+function closeList(){list.hidden=true;inp.setAttribute('aria-expanded','false');act=-1}
+function renderList(){const q=inp.value.trim();
+ if(!q){list.innerHTML='';return closeList()}
+ const top=res.slice(0,8);
+ list.innerHTML=(top.length?`<li class="hd" role="presentation">${res.length} match${res.length>1?'es':''}${res.length>8?' · top 8 shown, all highlighted on chart':''}</li>`+top.map((r,k)=>`<li role="presentation"><button type="button" role="option" data-i="${r.it.i}" class="${k===act?'act':''}" aria-selected="${k===act}" ${sel>=0&&sel!==r.it.i?'disabled':''}><span class="nm">${r.how==='~'?esc(r.it.name):markName(r.it.name)}</span><span class="meta"><span class="num ${r.it.g>=0?'pos':'neg'}">${fmt(r.it.g)}</span><span>${M[ym].short} ${yv(r.it)}</span>${r.how==='~'?`<span class="sim">${Math.round(r.s*100)}%</span>`:''}</span></button></li>`).join(''):`<li class="none">No close match for “${esc(q)}”. Try fewer letters or a regex like <code>nurs|care</code>.</li>`);
+ openList()}
+inp.addEventListener('input',()=>{sel=-1;const s=search(inp.value);res=s.res;act=-1;const m=$('mode');m.textContent=s.mode;m.className='mode'+(s.mode?' on':'')+(s.mode.startsWith('bad')?' bad':'');renderList();paint()});
+inp.addEventListener('focus',()=>{if(inp.value.trim())renderList()});
+inp.addEventListener('keydown',e=>{const n=Math.min(res.length,8);
+ if(e.key==='ArrowDown'&&n){e.preventDefault();act=(act+1)%n;renderList()}
+ else if(e.key==='ArrowUp'&&n){e.preventDefault();act=(act-1+n)%n;renderList()}
+ else if(e.key==='Enter'&&n&&sel<0){e.preventDefault();pick(res[act>=0?act:0].it.i);inp.blur()}
+ else if(e.key==='Escape'){if(!list.hidden)closeList();else{reset();inp.blur()}}});
+list.addEventListener('pointerdown',e=>e.preventDefault());
+list.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled){pick(+b.dataset.i);inp.blur()}});
+$('clr').onclick=()=>{reset();inp.focus()};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))closeList()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp&&!$('dlg').open&&!$('ob').open){e.preventDefault();inp.focus()}});
+/* ---------- onboarding ---------- */
+const ex=n=>items.find(d=>d.name===n);
+function scale(m,names,lo,hi){const W2=320,x=v=>14+v/100*(W2-28);
+ const pts=names.map(n=>ex(n)).map((d,k)=>({d,v:d[M[m].k],k}));
+ return `<svg viewBox="0 0 ${W2} 104" role="img" aria-label="${M[m].name} scale with examples">
+ <defs><linearGradient id="gr${m}" x1="0" x2="1"><stop offset="0" stop-color="var(--line)"/><stop offset="1" stop-color="var(--up)"/></linearGradient></defs>
+ <rect x="14" y="45" width="${W2-28}" height="6" rx="3" fill="url(#gr${m})"/>
+ <text x="14" y="102" style="font-size:11px">← ${lo}</text><text x="${W2-14}" y="102" text-anchor="end" style="font-size:11px">${hi} →</text>
+ ${pts.map(p=>{const up=p.k%2===0,yy=up?20:80,l1=up?yy+4:yy-13;return `<line x1="${x(p.v)}" y1="${l1}" x2="${x(p.v)}" y2="48" stroke="var(--mut)" stroke-dasharray="2 2"/><circle cx="${x(p.v)}" cy="48" r="6" fill="var(--hl)" stroke="var(--raised)" stroke-width="2"/><text x="${x(p.v)}" y="${yy}" text-anchor="${x(p.v)<70?'start':x(p.v)>250?'end':'middle'}"><tspan class="e">${esc(p.d.name.split(' ')[0]==='Software'?'Software devs':p.d.name.replace(/ and .*/,'').replace(' specialists',''))}</tspan> <tspan class="v">${p.v}</tspan></text>`}).join('')}</svg>`}
+const ys=()=>{const a=ex('Security management specialists'),b=ex('Postal workers'),c=ex('Nurses');return `<svg viewBox="0 0 320 120" role="img" aria-label="Vertical growth axis with examples">
+ <line x1="40" y1="10" x2="40" y2="110" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="40" y1="60" x2="300" y2="60" stroke="var(--mut)" stroke-dasharray="4 4"/>
+ <text x="300" y="54" text-anchor="end">0% · no change</text>
+ <circle cx="40" cy="14" r="6" fill="var(--up)"/><text x="56" y="18"><tspan class="e">Security management</tspan> <tspan class="v" fill="var(--up-t)">${fmt(a.g)}</tspan></text>
+ <circle cx="40" cy="38" r="6" fill="var(--up)"/><text x="56" y="42"><tspan class="e">Nurses</tspan> <tspan class="v">${fmt(c.g)}</tspan></text>
+ <rect x="35" y="99" width="10" height="10" fill="var(--dn)" transform="rotate(45 40 104)"/><text x="56" y="108"><tspan class="e">Postal workers</tspan> <tspan class="v">${fmt(b.g)}</tspan></text></svg>`};
+const sic='<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const SL=[
+ {m:'hm',step:'X axis · view 1 of 3',t:'Human ↔ Machine',p:'How much a job works <b>with people</b> (caring, teaching, serving) versus <b>with computers and machines</b> (code, data, equipment). 0 = pure human work, 100 = pure machine work. Source: O*NET, US Department of Labor.',v:()=>scale('hm',['Nurses','Process automation specialists','Software and applications developers'],'Human work','Machine work')},
+ {m:'use',step:'X axis · view 2 of 3',t:'AI usage',p:'How much people in the job <b>actually use AI at work today</b>, from Microsoft’s study of real Copilot conversations (2025). 100 = the most AI-using US job.',v:()=>scale('use',['Nurses','Full stack engineers','Writers and authors'],'Little AI use','Heavy AI use')},
+ {m:'exp',step:'X axis · view 3 of 3',t:'AI exposure',p:'How many of the job’s tasks <b>a language model could speed up</b>, from OpenAI’s 2023 study. It shows what AI <b>could</b> do, not what people do today.',v:()=>scale('exp',['Chefs and cooks','Process automation specialists','Writers and authors'],'Low exposure','High exposure')},
+ {m:'hm',step:'Y axis',t:'Up = growing, down = shrinking',p:'The vertical axis is <b>projected net job growth, 2027–2032</b>, from the World Economic Forum. Blue dots are growing jobs, orange diamonds are shrinking ones.',v:ys},
+ {m:'hm',step:'Search',t:'Find any job',p:'Type a job name. <b>Typos are fine</b> and so is <b>regex</b>. Tap a result or a dot to focus it: every other job is disabled until you press <b>Enable all</b>.',v:()=>`<div class="mock"><div class="in">${sic}<span>sofware devloper</span></div><div class="row"><b>Software and applications developers</b><span>84% match</span></div><div class="in">${sic}<span>^data|engineer$</span><span class="rx">regex</span></div><div class="row"><b>7 jobs highlighted</b><span>others fade out</span></div></div>`},
+ {m:'hm',step:'All set',t:'You’re ready',p:'Switch the X axis anytime with the buttons above the chart. Open this guide again with <b>Guide</b>.',v:()=>`<div class="fin"><img src="avatar.jpg" alt="" width="52" height="52"><div><b>Made by @navidn94</b><a href="https://x.com/navidn94" target="_blank" rel="noopener">Follow on X for more charts</a></div></div>`},
+];
+let si=0;const ob=$('ob');
+function obShow(i){si=i;const S=SL[i];$('obstep').textContent=S.step;$('obt').textContent=S.t;$('obp').innerHTML=S.p;$('obviz').innerHTML=S.v();
+ $('obdots').innerHTML=SL.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('obback').style.visibility=i?'visible':'hidden';
+ $('obnext').textContent=i===SL.length-1?'Start exploring':'Next';$('obskip').style.visibility=i===SL.length-1?'hidden':'visible';if(S.m!==ym)setMode(S.m)}
+function obOpen(){reset();obShow(0);ob.showModal()}
+ob.addEventListener('close',()=>{try{localStorage.setItem('onboarded','1')}catch(e){}if(ym!=='hm')setMode('hm')});
+$('obnext').onclick=()=>si<SL.length-1?obShow(si+1):ob.close();
+$('obback').onclick=()=>si&&obShow(si-1);
+$('obskip').onclick=()=>ob.close();
+$('guide').onclick=obOpen;
+ob.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('obnext').click();else if(e.key==='ArrowLeft')$('obback').click()});
+let seen=null;try{seen=localStorage.getItem('onboarded')}catch(e){}
+if(!seen&&!/[?&]noguide/.test(location.search))setTimeout(obOpen,350);
+
+let raf;new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(layout)}).observe(wrap);layout();
+})();
+</script></body></html>
