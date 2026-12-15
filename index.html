@@ -94,7 +94,7 @@ input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-
 main{display:grid;column-gap:clamp(16px,2.4vw,32px);grid-template-columns:minmax(0,1fr) clamp(300px,26vw,360px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"chart kpi" "chart detail" "chart ad";gap:var(--sp);min-height:0}
 .chart{grid-area:chart;display:flex;flex-direction:column;min-height:0;padding:0 0 6px}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 2px 6px}
-.ysel button{width:auto!important;padding:0 12px;font-size:13px;font-weight:500;height:32px}.ysel button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.ysel button{transition:none!important;width:auto!important;padding:0 12px;font-size:13px;font-weight:500;height:32px}.ysel button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mut);align-items:center;flex-wrap:wrap}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend svg{width:12px;height:12px}
@@ -131,7 +131,7 @@ svg .h{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin
 .grp{display:flex;flex-direction:column;gap:4px;min-height:0}
 .grp h3{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;padding:0 8px}
 .hint{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:flex-start;margin-top:auto}
-.pick{display:flex;flex-direction:column;gap:12px;animation:fade .2s ease-out}
+.pick{display:flex;flex-direction:column;gap:12px;animation:fade .2s ease-out}.pick.still{animation:none}
 .pick .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .pick h3{font-size:18px;font-weight:600;line-height:1.25}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--raised);color:var(--mut);margin-top:6px}
@@ -200,6 +200,14 @@ td.n,th.n{text-align:end;font-family:var(--mono)}
 @media(max-height:760px){.occ{display:none}.detail>h2{display:none}}
 @media(max-height:900px) and (max-width:900px){.kpis{display:none}.ad .tag,.ad p{display:none}}
 @media(max-height:720px) and (max-width:900px){.kpis{display:none}.meter{display:none}}
+/* phone/tablet: a picked job shows its full details; the page may scroll for it */
+@media(max-width:900px){
+ html.pk,html.pk body{height:auto;overflow:auto}html.pk body{min-height:100dvh}
+ html.pk main{grid-template-rows:auto minmax(300px,52dvh) auto auto}html.pk .detail{overflow:visible}
+ html.pk .why,html.pk .occ{display:block}html.pk .meter{display:block}
+ html.pk .stats{grid-template-columns:repeat(4,minmax(0,1fr))}html.pk .stats .stat.ai:not(.on){display:block}
+ html.pk .stat{padding:6px 7px}html.pk .stat small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+}
 /* ---------- onboarding ---------- */
 #ob{width:min(480px,calc(100vw - 24px));padding:0}
 .ob{display:flex;flex-direction:column;gap:14px;padding:18px 20px 20px}
@@ -372,6 +380,7 @@ function layout(){
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;dots=[...svg.querySelectorAll('.d')];paint()}
 
 function paint(){
+ root.classList.toggle('pk',sel>=0);
  const hs=hits(),q=inp.value.trim(),g=$('dg');
  dots.forEach((e,i)=>{const c=['d',items[i].g>=0?'u':'n'];
   if(sel>=0)c.push(i===sel?'sel':'off');else if(q)c.push(hs.has(i)?'hit':'dim');else if(i===hov)c.push('hit');
@@ -385,12 +394,12 @@ function paint(){
 
 function renderDetail(){
  if(sel>=0){const d=items[sel],pos=(d.g-GMIN)/(GMAX-GMIN)*100,col=d.g>=0?'var(--up)':'var(--dn)';
-  det.innerHTML=`<div class="pick"><div class="top"><div><h3>${esc(d.name)}</h3><span class="chip"><i style="background:${col}"></i>${quad(d)} · rank #${d.rank}</span></div><button type="button" class="reset" id="rst">${icon('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>')}Enable all</button></div>
+  det.innerHTML=`<div class="pick${det.dataset.j==sel?' still':''}"><div class="top"><div><h3>${esc(d.name)}</h3><span class="chip"><i style="background:${col}"></i>${quad(d)} · rank #${d.rank}</span></div><button type="button" class="reset" id="rst">${icon('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>')}Enable all</button></div>
   <div class="stats"><div class="stat"><small>Net growth</small><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span></div>${['hm','use','exp'].map(m=>`<div class="stat ai${ym===m?' on':''}"><small>${M[m].short}</small><span class="num">${d[M[m].k]}<span style="color:var(--mut);font-size:12px">/100</span></span></div>`).join('')}</div>
   <p class="why">${{hm:'Human ↔ Machine = how much this job works with computers and machines versus caring for and dealing with people (O*NET, US Dept of Labor). 0 = pure human work, 100 = pure machine work.',use:'AI usage = how much people in this job actually use AI at work, from Microsoft Copilot data (2025). 100 = the most AI-using US job.',exp:'AI exposure = share of this job’s tasks a language model could speed up (OpenAI, 2023). Hands-on tasks score low.'}[ym]}</p><div class="meter"><small><span>−30%</span><span>0%</span><span>+45%</span></small><div class="track"><i style="left:${pos}%"></i></div></div>
-  <p class="occ">Matched to: <b>${esc(d.occ.join(', '))}</b></p></div>`;$('rst').onclick=reset;return}
+  <p class="occ">Matched to: <b>${esc(d.occ.join(', '))}</b></p></div>`;det.dataset.j=sel;$('rst').onclick=reset;return}
  const row=d=>`<li><button type="button" data-i="${d.i}"><span class="nm">${esc(d.name)}</span><span class="num ${d.g>=0?'pos':'neg'}">${fmt(d.g)}</span></button></li>`;
- det.innerHTML=`<h2>Biggest movers</h2><div class="movers-wrap"><div class="grp"><h3 class="pos">${icon('<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>')}Fastest growing</h3><ul class="movers">${byG.slice(0,3).map(row).join('')}</ul></div>
+ det.dataset.j=-1;det.innerHTML=`<h2>Biggest movers</h2><div class="movers-wrap"><div class="grp"><h3 class="pos">${icon('<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>')}Fastest growing</h3><ul class="movers">${byG.slice(0,3).map(row).join('')}</ul></div>
  <div class="grp"><h3 class="neg">${icon('<path d="m3 7 6 6 4-4 8 8M15 17h6v-6"/>')}Steepest decline</h3><ul class="movers">${byG.slice(-3).reverse().map(row).join('')}</ul></div></div>
  <p class="hint">${icon('<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>')}Search or tap any dot. Picking one job disables the rest.</p>`;
  det.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
