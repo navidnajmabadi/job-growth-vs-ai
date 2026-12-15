@@ -287,6 +287,7 @@ td.n,th.n{text-align:end;font-family:var(--mono)}
  <div class="body">
   <p>Growth: World Economic Forum, Future of Jobs Report 2027, Figure 2.2. None of the other scores is a WEF figure. All are matched to WEF job titles by hand through US occupations.</p>
   <p><b>Human ↔ Machine (default view).</b> From O*NET 29.1 Work Activities (US Department of Labor, CC BY 4.0), which rate how important each activity is to every US occupation. Machine side: the higher of “Working with Computers” and “Controlling Machines and Processes”. Human side: the average of “Assisting and Caring for Others”, “Establishing and Maintaining Interpersonal Relationships” and “Performing for or Working Directly with the Public”. The score is machine minus human, scaled 0–100 across all US occupations, so 0 = most human and 100 = most machine; the line at 50 marks balanced work. A few occupations have no ratings in this release and use the closest rated one (for example, software developers use QA testers and web developers).</p>
+  <p><b>Privacy.</b> This page counts visits and clicks anonymously: it keeps only your country and a random visitor number stored in your browser, never your IP address. The country comes from Cloudflare’s public lookup.</p>
   <p><b>AI exposure (second view).</b> The score estimates how much of a job’s task list a language model, or software built on one, could speed up substantially. It measures exposure, not actual use, and leaves out robotics and other AI that isn’t language-based. The quadrants split at 0% growth and a score of 50.</p>
   <p><b>Why some tech jobs score low.</b> A high score means a chatbot could do much of the work, not that the job builds AI. Process automation specialists, for example, are matched to mechatronics technicians and industrial engineers, whose tasks are mostly installing, testing and fixing equipment, so they score 43. The data is from 2023, before AI agents became common, so the scores may understate exposure today.</p>
   <table><thead><tr><th>Job</th><th class="n">Net growth</th><th class="n">Machine</th><th class="n">AI exposure</th></tr></thead><tbody id="tb"></tbody></table>
@@ -469,6 +470,28 @@ $('guide').onclick=obOpen;
 ob.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('obnext').click();else if(e.key==='ArrowLeft')$('obback').click()});
 let seen=null;try{seen=localStorage.getItem('onboarded')}catch(e){}
 if(!seen&&!/[?&]noguide/.test(location.search))setTimeout(obOpen,350);
+
+/* ---------- anonymous stats → Google Sheet (country only, no IP kept) ---------- */
+const STATS='';
+const track=(()=>{
+ let off=!/^https:/.test(location.protocol)||/[?&#]nostats/.test(location.href);
+ try{if(/#me$/.test(location.href))localStorage.setItem('nostats','1');if(localStorage.getItem('nostats'))off=true}catch(e){}
+ if(!/^https:\/\/script\.google\.com\//.test(STATS))off=true;
+ let vid='';try{vid=localStorage.getItem('vid')||'';if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem('vid',vid)}}catch(e){}
+ const ref=(()=>{const u=new URLSearchParams(location.search).get('utm_source');if(u)return u;try{const h=new URL(document.referrer).hostname;return h===location.hostname?'':h.replace(/^www\./,'')}catch(e){return ''}})();
+ const dev=matchMedia('(max-width:560px)').matches?'Phone':matchMedia('(max-width:1024px)').matches?'Tablet':'Desktop';
+ const region=code=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(code)}catch(e){return code}};
+ const country=(()=>{let c=null;try{c=sessionStorage.getItem('cty')}catch(e){}
+  if(c)return Promise.resolve(c);
+  return Promise.race([fetch('https://www.cloudflare.com/cdn-cgi/trace').then(r=>r.text()).then(t=>{const m=t.match(/^loc=([A-Z]{2})$/m);return m&&m[1]!=='XX'?region(m[1]):'Unknown'}),new Promise(r=>setTimeout(()=>r('Unknown'),2500))])
+   .catch(()=>'Unknown').then(c=>{try{sessionStorage.setItem('cty',c)}catch(e){}return c})})();
+ return ev=>{if(off)return;country.then(c=>{try{fetch(STATS,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({ev,country:c,vid,src:ref,dev,lang:(navigator.language||'').slice(0,5),view:ym})})}catch(e){}})};
+})();
+track('visit');
+document.querySelector('.ad .cta').addEventListener('click',()=>track('vinote_click'));
+$('code').addEventListener('click',()=>track('code_copy'));
+$('share').addEventListener('click',()=>track('share_click'));
+document.querySelector('a.me').addEventListener('click',()=>track('follow_click'));
 
 let raf;new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(layout)}).observe(wrap);layout();
 })();

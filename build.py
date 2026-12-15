@@ -8,7 +8,7 @@ assert len(D) == 158, len(D)
 import sys; sys.path.insert(0, str(root))
 import usage  # writes data2.json: [name, growth, exposure, occupations, usage 0-100, raw]
 D = [r[:6] for r in usage.out]  # name, growth, exposure, occupations, AI usage, human<->machine
-html = (root / "template.html").read_text().replace("/*DATA*/", json.dumps(D, ensure_ascii=False, separators=(",", ":"))).replace("/*MED*/", str(usage.MEDIAN))
+html = (root / "template.html").read_text().replace("/*DATA*/", json.dumps(D, ensure_ascii=False, separators=(",", ":"))).replace("/*MED*/", str(usage.MEDIAN)).replace("/*STATS*/", (root / "stats" / "url.txt").read_text().strip() if (root / "stats" / "url.txt").exists() else "")
 (root / "index.html").write_text(html)
 
 # ---- OG image 1200x630 (drawn 2x for smooth edges)
