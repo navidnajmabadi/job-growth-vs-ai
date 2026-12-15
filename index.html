@@ -203,7 +203,7 @@ td.n,th.n{text-align:end;font-family:var(--mono)}
 @media(max-height:720px) and (max-width:900px){.kpis{display:none}.meter{display:none}}
 /* phone/tablet: a picked job shows its full details; the page may scroll for it */
 @media(max-width:900px){
- html.pk,html.pk body{height:auto;overflow:auto}html.pk body{min-height:100dvh}
+ html.pk{height:auto;overflow-y:auto;overscroll-behavior:auto}html.pk body{height:auto;min-height:100dvh;overflow:visible;overscroll-behavior:auto}
  html.pk main{grid-template-rows:auto minmax(300px,52dvh) auto auto}html.pk .detail{overflow:visible}
  html.pk .why,html.pk .occ{display:block}html.pk .meter{display:block}
  html.pk .stats{grid-template-columns:repeat(3,minmax(0,1fr))}html.pk .stats .stat.ai:not(.on){display:block}
