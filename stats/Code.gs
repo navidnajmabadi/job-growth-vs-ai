@@ -2,11 +2,11 @@
  * Visitor stats for the job-growth chart.
  * Paste into the sheet's Extensions > Apps Script, run setup() once,
  * then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
- * The page posts one row per event: visit, vinote_click, code_copy, share_click, follow_click.
+ * The page posts one row per event: visit, vinote_click, code_copy, share_click, follow_click, lang_choice.
  * Only the country is stored: no IP address.
  */
-const EVENTS = ['visit', 'vinote_click', 'code_copy', 'share_click', 'follow_click'];
-const HEAD = ['Time', 'Event', 'Country', 'Visitor', 'Source', 'Device', 'Language', 'X view'];
+const EVENTS = ['visit', 'vinote_click', 'code_copy', 'share_click', 'follow_click', 'lang_choice'];
+const HEAD = ['Time', 'Event', 'Country', 'Visitor', 'Source', 'Device', 'Browser language', 'X view', 'Site language'];
 
 function doPost(e) {
   try {
@@ -16,7 +16,7 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      sheet('Events').appendRow([new Date(), d.ev, s(d.country) || 'Unknown', s(d.vid), s(d.src) || 'Direct', s(d.dev), s(d.lang), s(d.view)]);
+      sheet('Events').appendRow([new Date(), d.ev, s(d.country) || 'Unknown', s(d.vid), s(d.src) || 'Direct', s(d.dev), s(d.lang), s(d.view), s(d.site)]);
     } finally { lock.releaseLock(); }
     return out('ok');
   } catch (err) { return out('error'); }
@@ -48,32 +48,37 @@ function setup() {
     ['Share on X clicks', `=COUNTIF(${V},"share_click")`],
     ['Follow on X clicks', `=COUNTIF(${V},"follow_click")`],
     ['Visits today', `=COUNTIFS(${V},"visit",Events!A2:A,">="&TODAY())`],
+    ['Persian visitors', `=IFERROR(COUNTUNIQUE(FILTER(Events!D2:D,Events!I2:I="Persian")),0)`],
+    ['English visitors', `=IFERROR(COUNTUNIQUE(FILTER(Events!D2:D,Events!I2:I="English")),0)`],
+    ['Language picks (guide or button)', `=COUNTIF(${V},"lang_choice")`],
   ];
   db.getRange(1, 1, rows.length, 2).setValues(rows);
   db.getRange('A1').setFontSize(16).setFontWeight('bold');
-  db.getRange('A3:A11').setFontColor('#666666');
-  db.getRange('B3:B11').setFontWeight('bold').setFontSize(13).setHorizontalAlignment('left');
+  db.getRange('A3:A14').setFontColor('#666666');
+  db.getRange('B3:B14').setFontWeight('bold').setFontSize(13).setHorizontalAlignment('left');
   db.getRange('B7').setNumberFormat('0.0%');
 
   const q = (cell, title, query) => {
     db.getRange(cell).offset(-1, 0).setValue(title).setFontWeight('bold');
-    db.getRange(cell).setFormula(`=IFERROR(QUERY(Events!A1:H,"${query}",1),"No data yet")`);
+    db.getRange(cell).setFormula(`=IFERROR(QUERY(Events!A1:I,"${query}",1),"No data yet")`);
   };
   q('D3', 'Visits by country', "select C, count(B) where B = 'visit' group by C order by count(B) desc label C 'Country', count(B) 'Visits'");
   q('G3', 'ViNote clicks by country', "select C, count(B) where B = 'vinote_click' group by C order by count(B) desc label C 'Country', count(B) 'Clicks'");
   q('J3', 'Where visitors came from', "select E, count(B) where B = 'visit' group by E order by count(B) desc label E 'Source', count(B) 'Visits'");
   q('M3', 'Visits by day', "select toDate(A), count(B) where B = 'visit' group by toDate(A) order by toDate(A) desc label toDate(A) 'Day', count(B) 'Visits'");
   q('P3', 'Device', "select F, count(B) where B = 'visit' group by F order by count(B) desc label F 'Device', count(B) 'Visits'");
+  q('S3', 'Visits by site language', "select I, count(B) where B = 'visit' group by I order by count(B) desc label I 'Site language', count(B) 'Visits'");
+  q('V3', 'Language picked', "select I, count(B) where B = 'lang_choice' group by I order by count(B) desc label I 'Picked', count(B) 'Times'");
   db.getRange('M4:M').setNumberFormat('yyyy-mm-dd');
   db.setColumnWidth(1, 170);
-  [4, 7, 10, 13, 16].forEach(c => db.setColumnWidth(c, 150));
+  [4, 7, 10, 13, 16, 19, 22].forEach(c => db.setColumnWidth(c, 150));
 
   db.insertChart(db.newChart().setChartType(Charts.ChartType.BAR)
-    .addRange(db.getRange('D3:E23')).setPosition(14, 1, 0, 0)
+    .addRange(db.getRange('D3:E23')).setPosition(17, 1, 0, 0)
     .setOption('title', 'Top countries (visits)').setOption('legend', { position: 'none' })
     .setOption('width', 520).setOption('height', 360).build());
   db.insertChart(db.newChart().setChartType(Charts.ChartType.COLUMN)
-    .addRange(db.getRange('M3:N33')).setPosition(14, 7, 0, 0)
+    .addRange(db.getRange('M3:N33')).setPosition(17, 7, 0, 0)
     .setOption('title', 'Visits per day').setOption('legend', { position: 'none' })
     .setOption('width', 520).setOption('height', 360).build());
 
